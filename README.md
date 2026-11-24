@@ -48,7 +48,7 @@ WearView helps smartwatch developers inspect how game and interactive app screen
   - **AOD & OLED Burn-In Checker (`☀️ AOD / OPR`):** Computes circular On-Pixel Ratio (`OPR %`), ITU-R BT.709 average luminance, and burn-in hotspots (`> 85%` luminance) with a circular OLED pixel heatmap to verify Google Play `< 10% OPR` ambient compliance.
 - **External Tooling `postMessage` Bridge:** Accepts `{ type: 'wearview:frame', image, name }` messages from companion local developer tools (Watch Deploy, UI Blueprint) to load live screenshots directly onto the 3D watch surface without any backend dependency.
 - **Responsive:** phones (portrait and landscape), tablets, desktops and ultrawide monitors.
-- **Local-only:** images and captured windows never leave the browser. No accounts, no analytics, no backend.
+- **Local-only:** images and captured windows never leave the browser. No accounts, no analytics beyond cookieless pageview counts (GoatCounter), no backend.
 
 ---
 
