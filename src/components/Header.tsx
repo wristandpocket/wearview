@@ -29,11 +29,11 @@ export const Header: React.FC<HeaderProps> = ({ selectedDeviceId, onSelectDevice
   return (
     <header className="app-header">
       <div className="brand-section">
-        <a className="studio-mark" href="https://wristandpocket.dev/" title="Wrist & Pocket Studio">
+        <a className="studio-mark notranslate" translate="no" href="https://wristandpocket.dev/" title="Wrist & Pocket Studio">
           <span>W</span>&amp;<span>P</span>
         </a>
         <span className="brand-divider" aria-hidden="true">/</span>
-        <h1 className="brand-title">WearView</h1>
+        <h1 className="brand-title notranslate" translate="no">WearView</h1>
         <div className="privacy-pill" title="Screenshots never leave your browser. No backend, no telemetry.">
           <span className="privacy-dot"></span>
           <span>Local-only</span>
@@ -52,6 +52,7 @@ export const Header: React.FC<HeaderProps> = ({ selectedDeviceId, onSelectDevice
         <select
           id="device-selector"
           className="device-dropdown-select"
+          translate="no"
           value={normalizeDeviceId(selectedDeviceId)}
           onChange={(e) => onSelectDevice(normalizeDeviceId(e.target.value))}
           aria-label="Select smartwatch device"
