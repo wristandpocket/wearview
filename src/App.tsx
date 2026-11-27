@@ -654,6 +654,10 @@ export const App: React.FC = () => {
           <section className="panel-section">
             <DeviceSpecDrawer spec={currentDeviceSpec} />
           </section>
+
+          <nav className="sidebar-footer" aria-label="Legal">
+            <a href="https://wristandpocket.dev/privacy/">Privacy policy</a>
+          </nav>
         </aside>
       </main>
 
