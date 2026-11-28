@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import type { DeviceId } from '../types';
 import { DEVICE_GROUPS, normalizeDeviceId } from '../devices';
 import { LOCALE_LABELS, LOCALE_NAMES, SUPPORTED_LOCALES } from '../i18n/translations';
@@ -29,6 +29,31 @@ export const DeviceOptions: React.FC = () => (
 
 export const Header: React.FC<HeaderProps> = ({ selectedDeviceId, onSelectDevice, onResetCamera, onShare, shareStatus, onExportPng }) => {
   const { locale, setLocale, t } = useI18n();
+  const [langMenuOpen, setLangMenuOpen] = useState(false);
+  const langSwitcherRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!langMenuOpen) return;
+
+    const handlePointerDown = (event: PointerEvent) => {
+      if (langSwitcherRef.current && !langSwitcherRef.current.contains(event.target as Node)) {
+        setLangMenuOpen(false);
+      }
+    };
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setLangMenuOpen(false);
+      }
+    };
+
+    document.addEventListener('pointerdown', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [langMenuOpen]);
 
   return (
     <header className="app-header">
@@ -129,20 +154,47 @@ export const Header: React.FC<HeaderProps> = ({ selectedDeviceId, onSelectDevice
         <span className="reset-label">{t('header.resetView')}</span>
       </button>
 
-      <div className="lang-switcher" role="group" aria-label={t('header.languageLabel')}>
-        {SUPPORTED_LOCALES.map((loc) => (
-          <button
-            key={loc}
-            type="button"
-            className={`lang-btn ${locale === loc ? 'active' : ''}`}
-            onClick={() => setLocale(loc)}
-            aria-pressed={locale === loc}
-            lang={loc}
-            title={LOCALE_NAMES[loc]}
-          >
-            {LOCALE_LABELS[loc]}
-          </button>
-        ))}
+      <div className="lang-switcher" ref={langSwitcherRef}>
+        <button
+          type="button"
+          className="lang-trigger"
+          onClick={() => setLangMenuOpen((open) => !open)}
+          aria-expanded={langMenuOpen}
+          aria-haspopup="menu"
+          aria-label={t('header.languageLabel')}
+          title={LOCALE_NAMES[locale]}
+        >
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="2" y1="12" x2="22" y2="12" />
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+          </svg>
+          <span>{LOCALE_LABELS[locale]}</span>
+          <svg className="lang-chevron" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9" />
+          </svg>
+        </button>
+
+        {langMenuOpen && (
+          <div className="lang-menu" role="menu" aria-label={t('header.languageLabel')}>
+            {SUPPORTED_LOCALES.map((loc) => (
+              <button
+                key={loc}
+                type="button"
+                role="menuitemradio"
+                aria-checked={locale === loc}
+                className={`lang-option ${locale === loc ? 'active' : ''}`}
+                onClick={() => {
+                  setLocale(loc);
+                  setLangMenuOpen(false);
+                }}
+                lang={loc}
+              >
+                {LOCALE_LABELS[loc]} · {LOCALE_NAMES[loc]}
+              </button>
+            ))}
+          </div>
+        )}
       </div>
     </header>
   );

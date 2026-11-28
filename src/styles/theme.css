@@ -156,39 +156,92 @@ button {
 }
 
 .lang-switcher {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  background-color: var(--wp-bg-surface-elevated);
-  border: 1px solid var(--wp-border-medium);
-  border-radius: var(--wp-radius-md);
-  padding: 2px;
-  gap: 2px;
   flex-shrink: 0;
 }
 
-.lang-btn {
-  background: transparent;
-  border: none;
+.lang-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 10px;
+  background-color: var(--wp-bg-surface-elevated);
+  border: 1px solid var(--wp-border-medium);
+  border-radius: var(--wp-radius-md);
   color: var(--wp-text-secondary);
   font-family: var(--wp-font-mono);
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.04em;
-  padding: 4px 7px;
-  border-radius: var(--wp-radius-sm);
   cursor: pointer;
-  line-height: 1.2;
+  line-height: 1;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.lang-trigger:hover,
+.lang-trigger[aria-expanded="true"] {
+  color: var(--wp-text-primary);
+  background-color: var(--wp-bg-surface-hover);
+  border-color: var(--wp-accent-border);
+}
+
+.lang-chevron {
+  transition: transform 0.15s ease;
+}
+
+.lang-trigger[aria-expanded="true"] .lang-chevron {
+  transform: rotate(180deg);
+}
+
+.lang-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 120;
+  min-width: 170px;
+  padding: 4px;
+  background-color: var(--wp-bg-surface-elevated);
+  border: 1px solid var(--wp-border-medium);
+  border-radius: var(--wp-radius-md);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.lang-option {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  background: transparent;
+  border: none;
+  border-radius: var(--wp-radius-sm);
+  color: var(--wp-text-secondary);
+  font-family: var(--wp-font-sans);
+  font-size: 0.82rem;
+  font-weight: 500;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-.lang-btn:hover {
+.lang-option:hover {
   color: var(--wp-text-primary);
   background-color: var(--wp-bg-surface-hover);
 }
 
-.lang-btn.active {
+.lang-option.active {
   background-color: var(--wp-accent-bg-soft);
   color: var(--wp-accent);
+  font-weight: 600;
 }
 
 .device-dropdown-wrapper {

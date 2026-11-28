@@ -25,7 +25,7 @@ vm.runInContext(transpiled.outputText, context, { filename: 'translations.ts' })
 
 const { TRANSLATIONS, SUPPORTED_LOCALES } = moduleObj.exports;
 
-const EXPECTED_LOCALES = ['uk', 'en', 'pl', 'ru'];
+const EXPECTED_LOCALES = ['en', 'uk', 'pl', 'ru', 'ko'];
 const UKRAINIAN_CYRILLIC_RE = /[єіїґЄІЇҐ]/;
 const PLACEHOLDER_RE = /\{([a-zA-Z0-9_]+)\}/g;
 
