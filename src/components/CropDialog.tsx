@@ -6,6 +6,7 @@ import {
   type CropRect,
   type ScreenSource,
 } from '../textures/screenTexture';
+import { useI18n } from '../i18n/useI18n';
 
 interface CropDialogProps {
   source: ScreenSource;
@@ -22,6 +23,7 @@ type DragState = {
 
 /** Lets the user pick the square game area inside a screenshot or a captured window. */
 export const CropDialog: React.FC<CropDialogProps> = ({ source, onApply, onCancel }) => {
+  const { t } = useI18n();
   const frame = elementSize(source.element);
   const [crop, setCrop] = useState<CropRect>(() =>
     clampCrop(source.crop ?? centeredSquareCrop(frame.width, frame.height), frame.width, frame.height)
@@ -138,11 +140,8 @@ export const CropDialog: React.FC<CropDialogProps> = ({ source, onApply, onCance
       onKeyDown={onKeyDown}
     >
       <div className="crop-copy">
-        <h2 id="crop-title">Select the watch screen area</h2>
-        <p>
-          Drag the square over the game view, resize it from the corner or with the mouse wheel.
-          Arrow keys nudge by 1 px (Shift: 10 px).
-        </p>
+        <h2 id="crop-title">{t('crop.title')}</h2>
+        <p>{t('crop.description')}</p>
       </div>
 
       <div className="crop-stage" ref={stageRef}>
@@ -173,17 +172,23 @@ export const CropDialog: React.FC<CropDialogProps> = ({ source, onApply, onCance
 
       <div className="crop-controls">
         <span className="crop-readout">
-          {crop.size}×{crop.size} px at {crop.x},{crop.y} · frame {frame.width}×{frame.height}
+          {t('crop.readout', {
+            size: crop.size,
+            x: crop.x,
+            y: crop.y,
+            fw: frame.width,
+            fh: frame.height,
+          })}
         </span>
         <div className="crop-actions">
           <button type="button" className="btn-secondary" onClick={() => update(centeredSquareCrop(frame.width, frame.height))}>
-            Center
+            {t('crop.center')}
           </button>
-          <button type="button" className="btn-secondary" onClick={() => onApply(null)} title="Show the whole frame, letterboxed">
-            No crop
+          <button type="button" className="btn-secondary" onClick={() => onApply(null)} title={t('crop.noCropTitle')}>
+            {t('crop.noCrop')}
           </button>
-          <button type="button" className="btn-secondary" onClick={onCancel}>Cancel</button>
-          <button type="button" className="btn-primary" onClick={() => onApply(crop)}>Apply</button>
+          <button type="button" className="btn-secondary" onClick={onCancel}>{t('crop.cancel')}</button>
+          <button type="button" className="btn-primary" onClick={() => onApply(crop)}>{t('crop.apply')}</button>
         </div>
       </div>
     </div>

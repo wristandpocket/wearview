@@ -1,5 +1,6 @@
 import React from 'react';
 import type { AodAnalysisResult } from '../utils/aodAnalysis';
+import { useI18n } from '../i18n/useI18n';
 
 interface AodDialogProps {
   analysis: AodAnalysisResult | null;
@@ -7,18 +8,19 @@ interface AodDialogProps {
 }
 
 export const AodDialog: React.FC<AodDialogProps> = ({ analysis, onClose }) => {
+  const { t } = useI18n();
   if (!analysis) return null;
 
   const { oprPercent, litPixels, circlePixels, averageLuminance, isCompliant, burnInRisk, hotspotCount, heatmapDataUrl } = analysis;
 
   let badgeColor = '#22c55e'; // green
-  let statusText = 'Compliant (< 10% OPR)';
+  let statusText = t('aod.statusCompliant');
   if (burnInRisk === 'moderate') {
     badgeColor = '#eab308'; // yellow
-    statusText = 'Moderate Burn-in Risk (10–15% OPR)';
+    statusText = t('aod.statusModerate');
   } else if (burnInRisk === 'high') {
     badgeColor = '#ef4444'; // red
-    statusText = 'Non-compliant: High Burn-in Risk (> 15% OPR)';
+    statusText = t('aod.statusHigh');
   }
 
   return (
@@ -59,7 +61,7 @@ export const AodDialog: React.FC<AodDialogProps> = ({ analysis, onClose }) => {
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <h2 id="aod-dialog-title" style={{ margin: 0, fontSize: '18px', fontWeight: 600 }}>
-            ☀️ AOD & Ambient Burn-In Checker
+            {t('aod.title')}
           </h2>
           <button
             type="button"
@@ -72,7 +74,7 @@ export const AodDialog: React.FC<AodDialogProps> = ({ analysis, onClose }) => {
               cursor: 'pointer',
               padding: '4px',
             }}
-            aria-label="Close"
+            aria-label={t('aod.closeAria')}
           >
             ✕
           </button>
@@ -90,7 +92,7 @@ export const AodDialog: React.FC<AodDialogProps> = ({ analysis, onClose }) => {
               letterSpacing: '0.02em',
             }}
           >
-            OPR: {oprPercent}%
+            {t('aod.oprPrefix', { opr: oprPercent })}
           </div>
           <div style={{ fontSize: '13px', fontWeight: 500, color: badgeColor }}>
             {statusText}
@@ -98,7 +100,7 @@ export const AodDialog: React.FC<AodDialogProps> = ({ analysis, onClose }) => {
         </div>
 
         <p style={{ margin: 0, fontSize: '13px', color: '#94a3b8', lineHeight: 1.5 }}>
-          Google Play and Wear OS guidelines strictly require Always-On Display (AOD) ambient screens to maintain an <b>On-Pixel Ratio (OPR) under 10%</b> (ideally &lt; 5%) to preserve battery life and prevent OLED panel burn-in.
+          {t('aod.descriptionBefore')}<b>{t('aod.descriptionBold')}</b>{t('aod.descriptionAfter')}
         </p>
 
         {heatmapDataUrl && (
@@ -115,7 +117,7 @@ export const AodDialog: React.FC<AodDialogProps> = ({ analysis, onClose }) => {
           >
             <img
               src={heatmapDataUrl}
-              alt="AOD circular luminance and burn-in hotspot heatmap"
+              alt={t('aod.heatmapAlt')}
               style={{
                 width: '96px',
                 height: '96px',
@@ -125,18 +127,18 @@ export const AodDialog: React.FC<AodDialogProps> = ({ analysis, onClose }) => {
               }}
             />
             <div style={{ display: 'flex', flexDirection: 'column', gap: '6px', fontSize: '12px', color: '#cbd5e1' }}>
-              <div style={{ fontWeight: 600, color: '#f8fafc', marginBottom: '2px' }}>OLED Pixel Heatmap</div>
+              <div style={{ fontWeight: 600, color: '#f8fafc', marginBottom: '2px' }}>{t('aod.heatmapTitle')}</div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <span style={{ width: '10px', height: '10px', borderRadius: '50%', background: '#0a0f1c', border: '1px solid #475569', display: 'inline-block' }} />
-                <span>Unlit / Off (&le; 5% lum)</span>
+                <span>{t('aod.heatmapUnlit')}</span>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <span style={{ width: '10px', height: '10px', borderRadius: '50%', background: '#12c2dc', display: 'inline-block' }} />
-                <span>Active Lit Pixels (5–85% lum)</span>
+                <span>{t('aod.heatmapLit')}</span>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                 <span style={{ width: '10px', height: '10px', borderRadius: '50%', background: '#ef4444', display: 'inline-block' }} />
-                <span>Burn-in Hotspots (&gt; 85% lum)</span>
+                <span>{t('aod.heatmapHotspot')}</span>
               </div>
             </div>
           </div>
@@ -155,27 +157,27 @@ export const AodDialog: React.FC<AodDialogProps> = ({ analysis, onClose }) => {
           }}
         >
           <div>
-            <div style={{ color: '#94a3b8', fontSize: '11px' }}>Lit pixels</div>
+            <div style={{ color: '#94a3b8', fontSize: '11px' }}>{t('aod.litPixels')}</div>
             <div style={{ fontWeight: 600, marginTop: '2px' }}>
               {litPixels.toLocaleString()} / {circlePixels.toLocaleString()}
             </div>
           </div>
           <div>
-            <div style={{ color: '#94a3b8', fontSize: '11px' }}>Average luminance</div>
+            <div style={{ color: '#94a3b8', fontSize: '11px' }}>{t('aod.avgLuminance')}</div>
             <div style={{ fontWeight: 600, marginTop: '2px' }}>
               {(averageLuminance * 100).toFixed(1)}%
             </div>
           </div>
           <div>
-            <div style={{ color: '#94a3b8', fontSize: '11px' }}>Burn-in hotspots (&gt; 85%)</div>
+            <div style={{ color: '#94a3b8', fontSize: '11px' }}>{t('aod.hotspots')}</div>
             <div style={{ fontWeight: 600, marginTop: '2px', color: hotspotCount > 0 ? '#f59e0b' : 'inherit' }}>
-              {hotspotCount.toLocaleString()} px
+              {t('aod.pxUnit', { count: hotspotCount.toLocaleString() })}
             </div>
           </div>
           <div>
-            <div style={{ color: '#94a3b8', fontSize: '11px' }}>Wear OS compliance</div>
+            <div style={{ color: '#94a3b8', fontSize: '11px' }}>{t('aod.complianceLabel')}</div>
             <div style={{ fontWeight: 600, marginTop: '2px', color: isCompliant ? '#22c55e' : '#ef4444' }}>
-              {isCompliant ? '✓ Pass (< 10%)' : '✗ Exceeds 10%'}
+              {isCompliant ? t('aod.compliancePass') : t('aod.complianceFail')}
             </div>
           </div>
         </div>
@@ -195,7 +197,7 @@ export const AodDialog: React.FC<AodDialogProps> = ({ analysis, onClose }) => {
               cursor: 'pointer',
             }}
           >
-            Done
+            {t('aod.done')}
           </button>
         </div>
       </div>

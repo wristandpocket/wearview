@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ID1_CARD_MM, PX_PER_MM_MAX, PX_PER_MM_MIN, clampPxPerMm } from '../calibration/calibration';
+import { useI18n } from '../i18n/useI18n';
 
 interface CalibrationDialogProps {
   initialPxPerMm: number;
@@ -16,6 +17,7 @@ const COARSE = 1.02;
  * held against the screen covers it exactly.
  */
 export const CalibrationDialog: React.FC<CalibrationDialogProps> = ({ initialPxPerMm, onConfirm, onCancel }) => {
+  const { t } = useI18n();
   const [ppm, setPpm] = useState(() => clampPxPerMm(initialPxPerMm));
   const [viewport, setViewport] = useState(() => ({ w: window.innerWidth, h: window.innerHeight }));
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -133,10 +135,8 @@ export const CalibrationDialog: React.FC<CalibrationDialogProps> = ({ initialPxP
       onPointerCancel={onPointerUp}
     >
       <div className="calibration-copy">
-        <h2 id="calibration-title">Calibrate real size</h2>
-        <p>
-          Hold any bank or ID card flat against the screen and resize the outline until it matches the card exactly.
-        </p>
+        <h2 id="calibration-title">{t('calibration.title')}</h2>
+        <p>{t('calibration.description')}</p>
       </div>
 
       <div className="calibration-stage">
@@ -152,8 +152,8 @@ export const CalibrationDialog: React.FC<CalibrationDialogProps> = ({ initialPxP
 
       <div className="calibration-controls">
         <div className="calibration-row">
-          <button type="button" className="btn-secondary icon-btn" onClick={() => scaleBy(1 / COARSE)} aria-label="Much smaller">−−</button>
-          <button type="button" className="btn-secondary icon-btn" onClick={() => scaleBy(1 / FINE)} aria-label="Slightly smaller">−</button>
+          <button type="button" className="btn-secondary icon-btn" onClick={() => scaleBy(1 / COARSE)} aria-label={t('calibration.muchSmallerAria')}>−−</button>
+          <button type="button" className="btn-secondary icon-btn" onClick={() => scaleBy(1 / FINE)} aria-label={t('calibration.slightlySmallerAria')}>−</button>
           <input
             type="range"
             className="calibration-slider"
@@ -162,21 +162,21 @@ export const CalibrationDialog: React.FC<CalibrationDialogProps> = ({ initialPxP
             step={0.005}
             value={ppm}
             onChange={(e) => setPpm(clampPxPerMm(Number(e.target.value)))}
-            aria-label="Outline size"
+            aria-label={t('calibration.sliderAria')}
           />
-          <button type="button" className="btn-secondary icon-btn" onClick={() => scaleBy(FINE)} aria-label="Slightly larger">+</button>
-          <button type="button" className="btn-secondary icon-btn" onClick={() => scaleBy(COARSE)} aria-label="Much larger">++</button>
+          <button type="button" className="btn-secondary icon-btn" onClick={() => scaleBy(FINE)} aria-label={t('calibration.slightlyLargerAria')}>+</button>
+          <button type="button" className="btn-secondary icon-btn" onClick={() => scaleBy(COARSE)} aria-label={t('calibration.muchLargerAria')}>++</button>
         </div>
         <p className="calibration-hint">
-          <span className="hint-pointer">Scroll or arrow keys to adjust · Shift for bigger steps</span>
-          <span className="hint-touch">Pinch the outline or use the buttons</span>
+          <span className="hint-pointer">{t('calibration.hintPointer')}</span>
+          <span className="hint-touch">{t('calibration.hintTouch')}</span>
           {' · '}
-          <span className="mono">{ppm.toFixed(3)} px/mm</span>
+          <span className="mono">{t('calibration.pxPerMm', { ppm: ppm.toFixed(3) })}</span>
         </p>
-        <p className="calibration-hint subtle">Saved for this screen and browser zoom. Changing zoom or monitor asks you to recalibrate.</p>
+        <p className="calibration-hint subtle">{t('calibration.hintSubtle')}</p>
         <div className="calibration-actions">
-          <button type="button" className="btn-secondary" onClick={onCancel}>Cancel</button>
-          <button type="button" className="btn-primary" onClick={() => onConfirm(ppm)}>Done — show real size</button>
+          <button type="button" className="btn-secondary" onClick={onCancel}>{t('calibration.cancel')}</button>
+          <button type="button" className="btn-primary" onClick={() => onConfirm(ppm)}>{t('calibration.confirm')}</button>
         </div>
       </div>
     </div>

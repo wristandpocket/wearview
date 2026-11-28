@@ -1,64 +1,66 @@
 import React from 'react';
 import type { DeviceSpec, GlassType } from '../types';
 import { calculateScreenToBodyRatio } from '../devices';
+import { useI18n } from '../i18n/useI18n';
 
 interface DeviceSpecDrawerProps {
   spec: DeviceSpec;
 }
 
-const GLASS_LABELS: Record<GlassType, string> = {
-  'flat-sapphire-rim': 'Flat sapphire crystal with protective rim',
-  'domed-pebble-glass': '3D domed Corning Gorilla Glass',
-  'classic-sunken-sapphire': 'Sunken sapphire crystal & rotating bezel',
-  'cushion-sunken-sapphire': 'Flat sapphire with titanium bezel',
-  '2.5d-sapphire': '2.5D sapphire crystal with index ring',
-};
-
 export const DeviceSpecDrawer: React.FC<DeviceSpecDrawerProps> = ({ spec }) => {
+  const { t } = useI18n();
   const screenToBodyRatio = calculateScreenToBodyRatio(spec);
   const displayInches = (spec.activeDisplayDiameterMm / 25.4).toFixed(2);
 
+  const glassLabels: Record<GlassType, string> = {
+    'flat-sapphire-rim': t('specs.glass.flat-sapphire-rim'),
+    'domed-pebble-glass': t('specs.glass.domed-pebble-glass'),
+    'classic-sunken-sapphire': t('specs.glass.classic-sunken-sapphire'),
+    'cushion-sunken-sapphire': t('specs.glass.cushion-sunken-sapphire'),
+    '2.5d-sapphire': t('specs.glass.2.5d-sapphire'),
+  };
+
   const rows: Array<{ label: string; value: string; estimated?: boolean; mono?: boolean }> = [
     {
-      label: 'Active display',
+      label: t('specs.activeDisplay'),
       value: `${spec.activeDisplayDiameterMm} mm (${displayInches}")`,
       mono: true,
     },
     {
-      label: 'Resolution',
+      label: t('specs.resolution'),
       value: `${spec.resolutionPx.width}×${spec.resolutionPx.height} px (${spec.ppi} PPI)`,
       mono: true,
     },
     {
-      label: 'Case dimensions',
+      label: t('specs.caseDimensions'),
       value: `${spec.caseDiameterMm} × ${spec.caseHeightMm} × ${spec.caseThicknessMm} mm`,
       mono: true,
     },
     {
-      label: 'Bezel border',
+      label: t('specs.bezelBorder'),
       value: `${spec.bezelRadialWidthMm} mm`,
       mono: true,
     },
     {
-      label: 'Screen-to-body',
+      label: t('specs.screenToBody'),
       value: `${screenToBodyRatio.toFixed(1)}%`,
       mono: true,
     },
     {
-      label: 'Lug width',
-      value: `${spec.lugWidthMm} mm${spec.lugToLugMm ? ` (${spec.lugToLugMm} mm lug-to-lug)` : ''}`,
+      label: t('specs.lugWidth'),
+      value: `${spec.lugWidthMm} mm${spec.lugToLugMm ? ` ${t('specs.lugToLug', { mm: spec.lugToLugMm })}` : ''}`,
       mono: true,
     },
     {
-      label: 'Architecture',
+      label: t('specs.architecture'),
       value: spec.archetype,
     },
     {
-      label: 'Glass',
-      value: GLASS_LABELS[spec.glassType] ?? spec.glassType,
+      label: t('specs.glass'),
+      value: glassLabels[spec.glassType] ?? spec.glassType,
     },
     {
-      label: 'Case material',
+      label: t('specs.caseMaterial'),
       value: spec.caseMaterialName,
     },
   ];
@@ -66,8 +68,8 @@ export const DeviceSpecDrawer: React.FC<DeviceSpecDrawerProps> = ({ spec }) => {
   return (
     <div className="spec-drawer">
       <div className="section-label">
-        <span>Hardware Specifications</span>
-        <span className="section-tag">1:1 Physical</span>
+        <span>{t('specs.title')}</span>
+        <span className="section-tag">{t('specs.tag')}</span>
       </div>
       <dl className="spec-table">
         {rows.map((row) => (

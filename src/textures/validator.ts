@@ -1,3 +1,5 @@
+import { t } from '../i18n/useI18n';
+
 export interface ValidationResult {
   valid: boolean;
   error?: string;
@@ -16,19 +18,19 @@ export const MAX_FILE_SIZE_BYTES = 20 * 1024 * 1024; // 20 MB
 
 export function validateScreenshotFile(file: File): ValidationResult {
   if (!file) {
-    return { valid: false, error: 'No file provided.' };
+    return { valid: false, error: t('validator.noFile') };
   }
 
   // Validate file size
   if (file.size <= 0) {
-    return { valid: false, error: 'The selected file is empty (0 bytes).' };
+    return { valid: false, error: t('validator.emptyFile') };
   }
 
   if (file.size > MAX_FILE_SIZE_BYTES) {
     const sizeMb = (file.size / (1024 * 1024)).toFixed(1);
     return {
       valid: false,
-      error: `File size (${sizeMb} MB) exceeds maximum allowed limit of 20 MB.`
+      error: t('validator.fileTooLarge', { sizeMb }),
     };
   }
 
@@ -39,7 +41,7 @@ export function validateScreenshotFile(file: File): ValidationResult {
   if (!ACCEPTED_EXTENSIONS.has(extension)) {
     return {
       valid: false,
-      error: `Unsupported file format ".${extension || 'unknown'}". Please upload a PNG, JPEG, or WebP screenshot.`
+      error: t('validator.unsupportedExt', { ext: extension || 'unknown' }),
     };
   }
 
@@ -47,7 +49,7 @@ export function validateScreenshotFile(file: File): ValidationResult {
   if (file.type && !ACCEPTED_MIME_TYPES.has(file.type.toLowerCase())) {
     return {
       valid: false,
-      error: `Unsupported MIME type "${file.type}". Please upload a PNG, JPEG, or WebP image.`
+      error: t('validator.unsupportedMime', { mime: file.type }),
     };
   }
 
@@ -77,9 +79,14 @@ export function checkScreenshotResolution(
 
   let warning: string | undefined;
   if (!isSquare) {
-    warning = `Non-square image (${width}×${height}) is letterboxed. Use Crop to select the square game area.`;
+    warning = t('validator.nonSquare', { w: width, h: height });
   } else if (width < expectedResolution.width) {
-    warning = `Image (${width}×${height}) is smaller than the display (${expectedResolution.width}×${expectedResolution.height}), so it is upscaled and looks softer than on the watch.`;
+    warning = t('validator.tooSmall', {
+      w: width,
+      h: height,
+      ew: expectedResolution.width,
+      eh: expectedResolution.height,
+    });
   }
 
   return {

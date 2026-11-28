@@ -1,5 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { visibleSize, elementSize, type ScreenSource } from '../textures/screenTexture';
+import { useI18n } from '../i18n/useI18n';
 
 export type TextureSource = 'sample' | 'test-pattern' | 'user' | 'live' | null;
 
@@ -18,12 +19,6 @@ interface ScreenshotUploaderProps {
   onClearError: () => void;
 }
 
-const formatFileSize = (bytes: number): string => {
-  if (bytes < 1024) return `${bytes} B`;
-  if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
-  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
-};
-
 const isMac = typeof navigator !== 'undefined' && /Mac|iPhone|iPad/.test(navigator.platform);
 const PASTE_KEYS = isMac ? '⌘V' : 'Ctrl+V';
 
@@ -41,8 +36,15 @@ export const ScreenshotUploader: React.FC<ScreenshotUploaderProps> = ({
   resolutionWarning,
   onClearError
 }) => {
+  const { t } = useI18n();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [isDragActive, setIsDragActive] = useState(false);
+
+  const formatFileSize = (bytes: number): string => {
+    if (bytes < 1024) return t('uploader.sizeB', { n: bytes });
+    if (bytes < 1024 * 1024) return t('uploader.sizeKB', { n: (bytes / 1024).toFixed(1) });
+    return t('uploader.sizeMB', { n: (bytes / (1024 * 1024)).toFixed(2) });
+  };
 
   const openPicker = () => fileInputRef.current?.click();
 
@@ -87,20 +89,27 @@ export const ScreenshotUploader: React.FC<ScreenshotUploaderProps> = ({
       {source && frame && shown ? (
         <div className={`image-card ${isDragActive ? 'drag-active' : ''}`} {...dragProps}>
           <div className="image-meta-row">
-            {source.live && <span className="live-dot" aria-label="Live" />}
+            {source.live && <span className="live-dot" aria-label={t('uploader.liveAria')} />}
             <span className="image-name" title={source.name}>{source.name}</span>
           </div>
           <div className="image-meta-details">
-            <span>{shown.width} × {shown.height}{source.crop ? ` of ${frame.width} × ${frame.height}` : ''}</span>
+            <span>
+              {shown.width} × {shown.height}
+              {source.crop ? ` ${t('uploader.ofFrame', { w: frame.width, h: frame.height })}` : ''}
+            </span>
             {source.bytes !== null && <span>{formatFileSize(source.bytes)}</span>}
             <span className="image-fit">
-              {source.crop ? 'cropped · fills display' : shown.width === shown.height ? '1:1 · fills display' : 'letterboxed'}
+              {source.crop
+                ? t('uploader.fitCropped')
+                : shown.width === shown.height
+                  ? t('uploader.fitSquare')
+                  : t('uploader.fitLetterboxed')}
             </span>
           </div>
           <div className="image-actions">
             {source.live ? (
-              <button type="button" className="btn-secondary grow" onClick={onStopCapture} title="Stop sharing and keep the last frame">
-                Stop live
+              <button type="button" className="btn-secondary grow" onClick={onStopCapture} title={t('uploader.stopLiveTitle')}>
+                {t('uploader.stopLive')}
               </button>
             ) : (
               <button type="button" className="btn-secondary grow" onClick={openPicker}>
@@ -109,11 +118,11 @@ export const ScreenshotUploader: React.FC<ScreenshotUploaderProps> = ({
                   <polyline points="17 8 12 3 7 8" />
                   <line x1="12" y1="3" x2="12" y2="15" />
                 </svg>
-                <span>Replace</span>
+                <span>{t('uploader.replace')}</span>
               </button>
             )}
-            <button type="button" className="btn-secondary" onClick={onCrop} title="Select the square game area [K]">Crop</button>
-            <button type="button" className="btn-danger" onClick={onImageRemoved}>Remove</button>
+            <button type="button" className="btn-secondary" onClick={onCrop} title={t('uploader.cropTitle')}>{t('uploader.crop')}</button>
+            <button type="button" className="btn-danger" onClick={onImageRemoved}>{t('uploader.remove')}</button>
           </div>
         </div>
       ) : (
@@ -128,23 +137,23 @@ export const ScreenshotUploader: React.FC<ScreenshotUploaderProps> = ({
             <circle cx="8.5" cy="8.5" r="1.5" />
             <polyline points="21 15 16 10 5 21" />
           </svg>
-          <span className="dropzone-prompt">Drop a screenshot or tap to browse</span>
-          <span className="dropzone-sub">PNG, JPEG or WebP · up to 20 MB · square works best</span>
+          <span className="dropzone-prompt">{t('uploader.dropPrompt')}</span>
+          <span className="dropzone-sub">{t('uploader.dropSub')}</span>
         </button>
       )}
 
       <p className="uploader-tip">
-        Tip: copy a screenshot (ShareX, Snipping Tool, Unity) and press <kbd>{PASTE_KEYS}</kbd> anywhere. You can also drop files onto the 3D view.
+        {t('uploader.tipBeforeKbd')}<kbd>{PASTE_KEYS}</kbd>{t('uploader.tipAfterKbd')}
       </p>
 
       {onCaptureWindow && !source?.live && (
-        <button type="button" className="btn-secondary capture-btn" onClick={onCaptureWindow} title="Mirror a window live, e.g. the Unity Game view or the Wear OS emulator">
+        <button type="button" className="btn-secondary capture-btn" onClick={onCaptureWindow} title={t('uploader.captureWindowTitle')}>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <rect x="2" y="4" width="20" height="14" rx="2" />
             <path d="M8 21h8M12 18v3" />
             <circle cx="12" cy="11" r="2.5" />
           </svg>
-          <span>Capture window (live)</span>
+          <span>{t('uploader.captureWindow')}</span>
         </button>
       )}
 
@@ -161,25 +170,25 @@ export const ScreenshotUploader: React.FC<ScreenshotUploaderProps> = ({
       )}
 
       <div className="preset-screens-row">
-        <span className="preset-screens-label">Samples:</span>
+        <span className="preset-screens-label">{t('uploader.samplesLabel')}</span>
         <div className="preset-screens-pills">
           {onLoadSampleGame && (
             <button
               type="button"
               className={`preset-pill-btn ${activeSource === 'sample' ? 'active' : ''}`}
               onClick={onLoadSampleGame}
-              title="Load Cyberpunk 3D game screen sample"
+              title={t('uploader.sampleCyberpunkTitle')}
             >
-              Cyberpunk 3D
+              {t('uploader.sampleCyberpunk')}
             </button>
           )}
           <button
             type="button"
             className={`preset-pill-btn ${activeSource === 'test-pattern' ? 'active' : ''}`}
             onClick={onLoadTestPattern}
-            title="Load hardware-accurate QA test pattern (resolution, safe zones, degree ticks)"
+            title={t('uploader.sampleQaTitle')}
           >
-            QA pattern
+            {t('uploader.sampleQa')}
           </button>
         </div>
       </div>
