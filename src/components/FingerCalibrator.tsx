@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { useI18n } from '../i18n/useI18n';
 
 interface FingerCalibratorProps {
   enabled: boolean;
@@ -11,6 +12,7 @@ export const FingerCalibrator: React.FC<FingerCalibratorProps> = ({
   pxPerMm,
   containerRef,
 }) => {
+  const { t } = useI18n();
   const [pos, setPos] = useState<{ x: number; y: number } | null>(null);
   const [isPressing, setIsPressing] = useState(false);
 
@@ -111,7 +113,7 @@ export const FingerCalibrator: React.FC<FingerCalibratorProps> = ({
           userSelect: 'none',
         }}
       >
-        14 mm
+        {t('finger.label')}
       </div>
     </div>
   );

@@ -27,6 +27,7 @@ import { AodDialog } from './components/AodDialog';
 import { analyzeScreenElementAod, type AodAnalysisResult } from './utils/aodAnalysis';
 import { handleGlobalKeyDown } from './utils/keyboard';
 import { parseHash, toHash, type ShareableState } from './utils/urlState';
+import { useI18n } from './i18n/useI18n';
 import 'wrist-pocket-ui/tokens.css';
 import './styles/theme.css';
 
@@ -70,6 +71,7 @@ function testPatternFor(id: DeviceId): Promise<File> {
 }
 
 export const App: React.FC = () => {
+  const { t } = useI18n();
   const [initial] = useState(initialState);
   const [selectedDeviceId, setSelectedDeviceId] = useState<DeviceId>(initial.device);
   const [compareDeviceId, setCompareDeviceId] = useState<DeviceId | null>(initial.compareDevice);
@@ -133,9 +135,9 @@ export const App: React.FC = () => {
       replaceSource(next, kind);
     } catch (err) {
       if (token !== loadTokenRef.current) return;
-      setErrorMessage(err instanceof Error ? err.message : 'Failed to load image file.');
+      setErrorMessage(err instanceof Error ? err.message : t('app.errLoadImage'));
     }
-  }, [replaceSource]);
+  }, [replaceSource, t]);
 
   const handleImageSelected = useCallback((file: File) => {
     handleLoadImage(file, 'user');
@@ -152,21 +154,21 @@ export const App: React.FC = () => {
     try {
       await handleLoadImage(await testPatternFor(selectedDeviceId), 'test-pattern');
     } catch (err) {
-      setErrorMessage(err instanceof Error ? err.message : 'Failed to generate test pattern.');
+      setErrorMessage(err instanceof Error ? err.message : t('app.errTestPattern'));
     }
-  }, [selectedDeviceId, handleLoadImage]);
+  }, [selectedDeviceId, handleLoadImage, t]);
 
   const handleLoadSampleGame = useCallback(async () => {
     setErrorMessage(null);
     try {
       const response = await fetch('./cyberpunk3d-screen2-full.webp');
-      if (!response.ok) throw new Error('Could not fetch sample game image.');
+      if (!response.ok) throw new Error(t('app.errSampleFetch'));
       const blob = await response.blob();
       await handleLoadImage(new File([blob], 'cyberpunk3d-screen2-full.webp', { type: 'image/webp' }), 'sample');
     } catch (err) {
-      setErrorMessage(err instanceof Error ? err.message : 'Failed to load sample game.');
+      setErrorMessage(err instanceof Error ? err.message : t('app.errSampleLoad'));
     }
-  }, [handleLoadImage]);
+  }, [handleLoadImage, t]);
 
   // Sample screen on first load
   useEffect(() => {
@@ -185,9 +187,9 @@ export const App: React.FC = () => {
       replaceSource(live, 'live');
       setCropping(true);
     } catch (err) {
-      setErrorMessage(err instanceof Error ? err.message : 'Could not start window capture.');
+      setErrorMessage(err instanceof Error ? err.message : t('app.errWindowCapture'));
     }
-  }, [replaceSource, freezeLive]);
+  }, [replaceSource, freezeLive, t]);
 
   const handleCropApplied = useCallback((crop: CropRect | null) => {
     setCropping(false);
@@ -290,16 +292,16 @@ export const App: React.FC = () => {
   // Always-On Display (AOD) OPR% Analysis (WP-4.1)
   const handleOpenAod = useCallback(() => {
     if (!source?.element) {
-      setErrorMessage('Load or paste a screenshot first to inspect AOD On-Pixel Ratio (OPR %).');
+      setErrorMessage(t('app.errAodNoSource'));
       return;
     }
     const res = analyzeScreenElementAod(source.element);
     if (res) {
       setAodAnalysis(res);
     } else {
-      setErrorMessage('Could not extract pixel data for AOD analysis.');
+      setErrorMessage(t('app.errAodExtract'));
     }
-  }, [source]);
+  }, [source, t]);
 
   // ---------------------------------------------------------------- devices
 
@@ -390,12 +392,12 @@ export const App: React.FC = () => {
   const handleShare = useCallback(async () => {
     try {
       await navigator.clipboard.writeText(window.location.href);
-      setShareStatus('Link copied');
+      setShareStatus(t('header.linkCopied'));
     } catch {
-      setShareStatus('Copy failed');
+      setShareStatus(t('header.copyFailed'));
     }
     window.setTimeout(() => setShareStatus(null), 2000);
-  }, []);
+  }, [t]);
 
   // ---------------------------------------------------------------- real size (1:1)
 
@@ -405,12 +407,12 @@ export const App: React.FC = () => {
     const check = () => {
       if (loadCalibration() === null) {
         setPxPerMm(null);
-        setCalibrationNotice('Browser zoom or screen changed — calibrate again to see real size.');
+        setCalibrationNotice(t('app.calibrationInvalidated'));
       }
     };
     window.addEventListener('resize', check);
     return () => window.removeEventListener('resize', check);
-  }, [pxPerMm]);
+  }, [pxPerMm, t]);
 
   const handleToggleRealSize = useCallback(() => {
     setCalibrationNotice(null);
@@ -522,7 +524,7 @@ export const App: React.FC = () => {
       />
 
       <main className="app-workspace">
-        <section className="stage" aria-label="3D preview" {...stageDragProps}>
+        <section className="stage" aria-label={t('app.stageAria')} {...stageDragProps}>
           <div
             ref={viewportRef}
             className={`viewport-container ${compareSpec ? 'compare' : ''}`}
@@ -555,7 +557,7 @@ export const App: React.FC = () => {
                   gap: '8px',
                 }}
               >
-                <span>⏱ Glance Test:</span>
+                <span>{t('app.glanceTestLabel')}</span>
                 <span style={{ color: '#ffffff', minWidth: '32px' }}>{glanceTimeLeft.toFixed(1)}s</span>
               </div>
             )}
@@ -581,7 +583,7 @@ export const App: React.FC = () => {
                 />
                 {!webglError && (
                   <SpecPill spec={compareSpec}>
-                    <label className="sr-only" htmlFor="compare-device">Compare with</label>
+                    <label className="sr-only" htmlFor="compare-device">{t('app.compareWithSr')}</label>
                     <select
                       id="compare-device"
                       className="compare-select"
@@ -605,7 +607,7 @@ export const App: React.FC = () => {
               onDismissNotice={() => setCalibrationNotice(null)}
             />
 
-            {dropActive && <div className="drop-overlay">Drop image to preview</div>}
+            {dropActive && <div className="drop-overlay">{t('app.dropOverlay')}</div>}
           </div>
 
           <ControlsBar
@@ -633,7 +635,7 @@ export const App: React.FC = () => {
         <aside className="sidebar-panel">
           <section className="panel-section">
             <div className="section-label">
-              <span>Game screen</span>
+              <span>{t('app.gameScreenLabel')}</span>
             </div>
             <ScreenshotUploader
               source={source}
@@ -655,8 +657,8 @@ export const App: React.FC = () => {
             <DeviceSpecDrawer spec={currentDeviceSpec} />
           </section>
 
-          <nav className="sidebar-footer" aria-label="Legal">
-            <a href="https://wristandpocket.dev/privacy/">Privacy policy</a>
+          <nav className="sidebar-footer" aria-label={t('app.legalNavAria')}>
+            <a href="https://wristandpocket.dev/privacy/">{t('app.privacyPolicy')}</a>
           </nav>
         </aside>
       </main>

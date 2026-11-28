@@ -1,5 +1,6 @@
 import { validateScreenshotFile } from './validator';
 import { centeredSquareCrop, type ScreenSource } from './screenTexture';
+import { t } from '../i18n/useI18n';
 
 export class TextureLoadingError extends Error {
   constructor(message: string) {
@@ -12,7 +13,7 @@ export class TextureLoadingError extends Error {
 export async function loadScreenSource(file: File): Promise<ScreenSource> {
   const validation = validateScreenshotFile(file);
   if (!validation.valid) {
-    throw new TextureLoadingError(validation.error || 'Invalid image file.');
+    throw new TextureLoadingError(validation.error || t('loader.invalidImage'));
   }
 
   const objectUrl = URL.createObjectURL(file);
@@ -21,7 +22,7 @@ export async function loadScreenSource(file: File): Promise<ScreenSource> {
     img.src = objectUrl;
     await img.decode();
   } catch {
-    throw new TextureLoadingError('Failed to decode image file. File may be corrupted or unreadable.');
+    throw new TextureLoadingError(t('loader.decodeFailed'));
   } finally {
     // The decoded bitmap stays alive on the element; the URL is no longer needed
     URL.revokeObjectURL(objectUrl);
@@ -54,16 +55,16 @@ export function isWindowCaptureSupported(): boolean {
  */
 export async function startWindowCapture(): Promise<ScreenSource> {
   if (!isWindowCaptureSupported()) {
-    throw new TextureLoadingError('Window capture is not supported in this browser. Use Chrome, Edge or Firefox on desktop.');
+    throw new TextureLoadingError(t('loader.captureUnsupported'));
   }
   let stream: MediaStream;
   try {
     stream = await navigator.mediaDevices.getDisplayMedia({ video: { frameRate: { ideal: 30 } }, audio: false });
   } catch (err) {
     if (err instanceof DOMException && err.name === 'NotAllowedError') {
-      throw new TextureLoadingError('Window capture was cancelled.');
+      throw new TextureLoadingError(t('loader.captureCancelled'));
     }
-    throw new TextureLoadingError('Could not start window capture.');
+    throw new TextureLoadingError(t('loader.captureFailed'));
   }
 
   const video = document.createElement('video');
@@ -77,13 +78,13 @@ export async function startWindowCapture(): Promise<ScreenSource> {
     }
   } catch {
     stream.getTracks().forEach((t) => t.stop());
-    throw new TextureLoadingError('Could not play the captured window.');
+    throw new TextureLoadingError(t('loader.capturePlayFailed'));
   }
 
   // Track labels are browser-internal ids ("window:2304:0"), not window titles
   return {
     element: video,
-    name: 'Live: window capture',
+    name: t('loader.liveName'),
     bytes: null,
     live: true,
     crop: centeredSquareCrop(video.videoWidth, video.videoHeight),
@@ -100,7 +101,7 @@ export function freezeLiveSource(source: ScreenSource): ScreenSource {
   canvas.height = video.videoHeight || 1;
   canvas.getContext('2d')?.drawImage(video, 0, 0);
   video.srcObject = null;
-  return { ...source, element: canvas, name: 'Last frame of window capture', live: false, stream: undefined };
+  return { ...source, element: canvas, name: t('loader.frozenName'), live: false, stream: undefined };
 }
 
 export function stopScreenSource(source: ScreenSource | null): void {

@@ -1,5 +1,6 @@
 import React from 'react';
 import type { DeviceSpec } from '../types';
+import { useI18n } from '../i18n/useI18n';
 
 export const SpecPill: React.FC<{ spec: DeviceSpec; children?: React.ReactNode }> = ({ spec, children }) => (
   <div className={`spec-pill ${children ? 'interactive' : ''}`}>
@@ -31,12 +32,14 @@ export const ViewportOverlay: React.FC<ViewportOverlayProps> = ({
   onRecalibrate,
   onDismissNotice,
 }) => {
+  const { t } = useI18n();
+
   if (webglError) {
     return (
       <div className="viewport-error" role="alert">
-        <h2>3D view could not start</h2>
+        <h2>{t('overlay.webglErrorTitle')}</h2>
         <p>{webglError}</p>
-        <p className="viewport-error-hint">Make sure hardware acceleration is enabled in your browser settings.</p>
+        <p className="viewport-error-hint">{t('overlay.webglErrorHint')}</p>
       </div>
     );
   }
@@ -46,23 +49,28 @@ export const ViewportOverlay: React.FC<ViewportOverlayProps> = ({
       {realSize && (
         <div className="real-size-badge" role="status">
           <span className="real-size-dot" aria-hidden="true" />
-          <span>Real size 1:1 · {deviceSpec.caseDiameterMm} mm case · Lug {deviceSpec.lugWidthMm} mm</span>
-          <button type="button" className="badge-link" onClick={onRecalibrate}>Recalibrate</button>
+          <span>
+            {t('overlay.realSizeBadge', {
+              caseDiameter: deviceSpec.caseDiameterMm,
+              lugWidth: deviceSpec.lugWidthMm,
+            })}
+          </span>
+          <button type="button" className="badge-link" onClick={onRecalibrate}>{t('overlay.recalibrate')}</button>
         </div>
       )}
 
       {notice && !realSize && (
         <div className="real-size-badge warning" role="status">
           <span>{notice}</span>
-          <button type="button" className="badge-link" onClick={onDismissNotice} aria-label="Dismiss">✕</button>
+          <button type="button" className="badge-link" onClick={onDismissNotice} aria-label={t('overlay.dismissAria')}>✕</button>
         </div>
       )}
 
-      {!hasImage && <div className="empty-hint">Paste, drop or capture a screenshot to see it on the display</div>}
+      {!hasImage && <div className="empty-hint">{t('overlay.emptyHint')}</div>}
 
       <div className="viewport-nav-hint" aria-hidden="true">
-        <span className="hint-pointer">{realSize ? 'Drag to tilt · zoom locked at real size' : 'Drag to rotate · Scroll to zoom · Right-drag to pan'}</span>
-        <span className="hint-touch">{realSize ? 'Drag to tilt · zoom locked' : 'Drag to rotate · Pinch to zoom'}</span>
+        <span className="hint-pointer">{realSize ? t('overlay.navPointerReal') : t('overlay.navPointer')}</span>
+        <span className="hint-touch">{realSize ? t('overlay.navTouchReal') : t('overlay.navTouch')}</span>
       </div>
     </>
   );

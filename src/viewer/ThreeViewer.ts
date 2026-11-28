@@ -8,6 +8,7 @@ import type { DeviceModelResult } from '../devices/types';
 import { WRIST_SECTION } from '../devices/geometry';
 import { buildWristModel, type WristModelResult } from '../wrist/wristModel';
 import { ScreenTexture, type PixelMode, type ScreenSource } from '../textures/screenTexture';
+import { t } from '../i18n/useI18n';
 
 export interface ViewerOptions {
   container: HTMLElement;
@@ -210,7 +211,7 @@ export class ThreeViewer {
       this.ready = true;
       options.onInitSuccess?.();
     } catch (err) {
-      const error = err instanceof Error ? err : new Error('Failed to initialize 3D WebGL scene.');
+      const error = err instanceof Error ? err : new Error(t('viewer.initFailed'));
       if (options.onInitError) options.onInitError(error);
       else console.error(error);
     }
@@ -226,7 +227,7 @@ export class ThreeViewer {
 
     const probe = document.createElement('canvas');
     if (!(probe.getContext('webgl2') || probe.getContext('webgl'))) {
-      throw new Error('WebGL is not supported or disabled in your browser.');
+      throw new Error(t('viewer.webglUnsupported'));
     }
 
     this.renderer = new THREE.WebGLRenderer({

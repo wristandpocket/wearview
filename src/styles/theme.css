@@ -155,6 +155,42 @@ button {
   background-color: var(--wp-accent);
 }
 
+.lang-switcher {
+  display: inline-flex;
+  align-items: center;
+  background-color: var(--wp-bg-surface-elevated);
+  border: 1px solid var(--wp-border-medium);
+  border-radius: var(--wp-radius-md);
+  padding: 2px;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.lang-btn {
+  background: transparent;
+  border: none;
+  color: var(--wp-text-secondary);
+  font-family: var(--wp-font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 4px 7px;
+  border-radius: var(--wp-radius-sm);
+  cursor: pointer;
+  line-height: 1.2;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.lang-btn:hover {
+  color: var(--wp-text-primary);
+  background-color: var(--wp-bg-surface-hover);
+}
+
+.lang-btn.active {
+  background-color: var(--wp-accent-bg-soft);
+  color: var(--wp-accent);
+}
+
 .device-dropdown-wrapper {
   position: relative;
   display: flex;
@@ -1027,6 +1063,7 @@ button {
 
   .reset-label { display: none; }
   .reset-btn { padding: 8px; }
+  .lang-switcher { margin-left: 0; }
 
   .app-workspace {
     display: flex;

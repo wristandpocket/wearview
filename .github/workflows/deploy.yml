@@ -33,6 +33,9 @@ jobs:
       - name: Typecheck TypeScript
         run: npm run typecheck
 
+      - name: Check i18n parity
+        run: npm run check:i18n
+
       - name: Run unit test suite
         run: npm run test
 
