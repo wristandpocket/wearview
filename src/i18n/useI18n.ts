@@ -107,6 +107,19 @@ export const I18nProvider: React.FC<{ children: React.ReactNode }> = ({ children
     } catch {
       // ignore unavailable storage
     }
+    try {
+      const url = new URL(window.location.href);
+      if (url.searchParams.has('lang')) {
+        if (next === 'en') {
+          url.searchParams.delete('lang');
+        } else {
+          url.searchParams.set('lang', next);
+        }
+        window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
+      }
+    } catch {
+      // ignore malformed URL or restricted history
+    }
     applyDocumentMeta(next);
   }, []);
 
