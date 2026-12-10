@@ -1,3 +1,23 @@
+export interface TestPatternLabels {
+  actionSafe: string;
+  textSafe: string;
+  qaTestPattern: string;
+  top12h: string;
+  bottom6h: string;
+  left9h: string;
+  right3h: string;
+}
+
+const DEFAULT_LABELS: TestPatternLabels = {
+  actionSafe: '90% ACTION SAFE',
+  textSafe: '80% TEXT SAFE',
+  qaTestPattern: 'QA TEST PATTERN',
+  top12h: '▲ 12H TOP',
+  bottom6h: '▼ 6H BTM',
+  left9h: '◄ 9H LEFT',
+  right3h: '► 3H RIGHT',
+};
+
 export interface TestPatternOptions {
   size?: number;
   widthPx?: number;
@@ -5,6 +25,7 @@ export interface TestPatternOptions {
   displayDiameterMm?: number;
   ppi?: number;
   deviceName?: string;
+  labels?: Partial<TestPatternLabels>;
 }
 
 /**
@@ -32,6 +53,7 @@ export function generateTestPatternCanvas(
   const diameterMm = opts.displayDiameterMm;
   const ppi = opts.ppi;
   const deviceName = opts.deviceName;
+  const labels: TestPatternLabels = { ...DEFAULT_LABELS, ...opts.labels };
 
   const canvas = document.createElement('canvas');
   canvas.width = size;
@@ -173,9 +195,9 @@ export function generateTestPatternCanvas(
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillStyle = '#fbbf24';
-  ctx.fillText('90% ACTION SAFE', half, half - half * 0.9 + 12);
+  ctx.fillText(labels.actionSafe, half, half - half * 0.9 + 12);
   ctx.fillStyle = '#34d399';
-  ctx.fillText('80% TEXT SAFE', half, half - half * 0.8 + 12);
+  ctx.fillText(labels.textSafe, half, half - half * 0.8 + 12);
 
   // 6. Center badge & hardware metadata
   const badgeR = half * 0.38;
@@ -205,7 +227,7 @@ export function generateTestPatternCanvas(
   } else {
     ctx.font = '11px "JetBrains Mono", monospace, sans-serif';
     ctx.fillStyle = '#94a3b8';
-    ctx.fillText('QA TEST PATTERN', half, half + 14);
+    ctx.fillText(labels.qaTestPattern, half, half + 14);
   }
 
   if (deviceName) {
@@ -217,23 +239,23 @@ export function generateTestPatternCanvas(
   // Edge text labels
   ctx.font = 'bold 11px sans-serif';
   ctx.fillStyle = '#f59e0b';
-  ctx.fillText('▲ 12H TOP', half, 26);
+  ctx.fillText(labels.top12h, half, 26);
 
   ctx.fillStyle = '#10b981';
-  ctx.fillText('▼ 6H BTM', half, size - 24);
+  ctx.fillText(labels.bottom6h, half, size - 24);
 
   ctx.fillStyle = '#06b6d4';
   ctx.save();
   ctx.translate(26, half);
   ctx.rotate(-Math.PI / 2);
-  ctx.fillText('◄ 9H LEFT', 0, 0);
+  ctx.fillText(labels.left9h, 0, 0);
   ctx.restore();
 
   ctx.fillStyle = '#ec4899';
   ctx.save();
   ctx.translate(size - 26, half);
   ctx.rotate(Math.PI / 2);
-  ctx.fillText('► 3H RIGHT', 0, 0);
+  ctx.fillText(labels.right3h, 0, 0);
   ctx.restore();
 
   return canvas;

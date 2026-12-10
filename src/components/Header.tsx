@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
-import type { DeviceId } from '../types';
+import type { DeviceFamilyGroup, DeviceId } from '../types';
 import { DEVICE_GROUPS, normalizeDeviceId } from '../devices';
-import { LOCALE_LABELS, LOCALE_NAMES, SUPPORTED_LOCALES } from '../i18n/translations';
+import { LOCALE_LABELS, LOCALE_NAMES, SUPPORTED_LOCALES, type TranslationKey } from '../i18n/translations';
 import { useI18n } from '../i18n/useI18n';
 
 interface HeaderProps {
@@ -13,19 +13,29 @@ interface HeaderProps {
   onExportPng?: () => void;
 }
 
-export const DeviceOptions: React.FC = () => (
-  <>
-    {DEVICE_GROUPS.map((group) => (
-      <optgroup key={group.id} label={group.name}>
-        {group.devices.map((device) => (
-          <option key={device.id} value={device.id}>
-            {device.name} — {(device.activeDisplayDiameterMm / 25.4).toFixed(2)}&quot; • {device.resolutionPx.width}×{device.resolutionPx.height}
-          </option>
-        ))}
-      </optgroup>
-    ))}
-  </>
-);
+const GROUP_LABEL_KEYS: Record<DeviceFamilyGroup, TranslationKey> = {
+  'google-pixel': 'devices.group.google-pixel',
+  'galaxy-modern': 'devices.group.galaxy-modern',
+  'galaxy-classic-ultra': 'devices.group.galaxy-classic-ultra',
+  'oneplus-mobvoi': 'devices.group.oneplus-mobvoi',
+};
+
+export const DeviceOptions: React.FC = () => {
+  const { t } = useI18n();
+  return (
+    <>
+      {DEVICE_GROUPS.map((group) => (
+        <optgroup key={group.id} label={t(GROUP_LABEL_KEYS[group.id])}>
+          {group.devices.map((device) => (
+            <option key={device.id} value={device.id}>
+              {device.name} — {(device.activeDisplayDiameterMm / 25.4).toFixed(2)}&quot; • {device.resolutionPx.width}×{device.resolutionPx.height}
+            </option>
+          ))}
+        </optgroup>
+      ))}
+    </>
+  );
+};
 
 export const Header: React.FC<HeaderProps> = ({ selectedDeviceId, onSelectDevice, onResetCamera, onShare, shareStatus, onExportPng }) => {
   const { locale, setLocale, t } = useI18n();

@@ -110,6 +110,30 @@ describe('testPattern generator', () => {
     expect(filledTexts).toContain(ticwatch.shortLabel);
   });
 
+  it('renders custom localized labels when provided', () => {
+    generateTestPatternCanvas({
+      size: 400,
+      labels: {
+        actionSafe: '90% БЕЗПЕЧНА (ДІЇ)',
+        textSafe: '80% БЕЗПЕЧНА (ТЕКСТ)',
+        qaTestPattern: 'QA ТЕСТ-ШАБЛОН',
+        top12h: '▲ 12Г ВЕРХ',
+        bottom6h: '▼ 6Г НИЗ',
+        left9h: '◄ 9Г ЛІВО',
+        right3h: '► 3Г ПРАВО',
+      },
+    });
+
+    const filledTexts = mockCtx.fillText.mock.calls.map((c: any[]) => c[0]);
+    expect(filledTexts).toContain('90% БЕЗПЕЧНА (ДІЇ)');
+    expect(filledTexts).toContain('80% БЕЗПЕЧНА (ТЕКСТ)');
+    expect(filledTexts).toContain('QA ТЕСТ-ШАБЛОН');
+    expect(filledTexts).toContain('▲ 12Г ВЕРХ');
+    expect(filledTexts).toContain('▼ 6Г НИЗ');
+    expect(filledTexts).toContain('◄ 9Г ЛІВО');
+    expect(filledTexts).toContain('► 3Г ПРАВО');
+  });
+
   it('createTestPatternFile produces a valid PNG File instance', async () => {
     const file = await createTestPatternFile({
       size: 432,

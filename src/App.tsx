@@ -14,7 +14,7 @@ import {
   stopScreenSource,
 } from './textures/textureLoader';
 import { visibleSize, type CropRect, type PixelMode, type ScreenSource } from './textures/screenTexture';
-import { createTestPatternFile } from './textures/testPattern';
+import { createTestPatternFile, type TestPatternLabels } from './textures/testPattern';
 import { checkScreenshotResolution } from './textures/validator';
 import { DeviceOptions, Header } from './components/Header';
 import { ControlsBar } from './components/ControlsBar';
@@ -58,7 +58,7 @@ function defaultCompareDevice(primary: DeviceId): DeviceId {
   return (DEVICE_LIST.find((d) => d.familyGroup !== spec.familyGroup) ?? DEVICE_LIST[0]).id;
 }
 
-function testPatternFor(id: DeviceId): Promise<File> {
+function testPatternFor(id: DeviceId, labels?: Partial<TestPatternLabels>): Promise<File> {
   const spec = getDeviceSpec(id);
   return createTestPatternFile({
     size: spec.resolutionPx.width,
@@ -67,11 +67,14 @@ function testPatternFor(id: DeviceId): Promise<File> {
     displayDiameterMm: spec.activeDisplayDiameterMm,
     ppi: spec.ppi,
     deviceName: spec.shortLabel,
+    labels,
   });
 }
 
 export const App: React.FC = () => {
-  const { t } = useI18n();
+  const { locale, t } = useI18n();
+  const tRef = useRef(t);
+  tRef.current = t;
   const [initial] = useState(initialState);
   const [selectedDeviceId, setSelectedDeviceId] = useState<DeviceId>(initial.device);
   const [compareDeviceId, setCompareDeviceId] = useState<DeviceId | null>(initial.compareDevice);
@@ -135,9 +138,9 @@ export const App: React.FC = () => {
       replaceSource(next, kind);
     } catch (err) {
       if (token !== loadTokenRef.current) return;
-      setErrorMessage(err instanceof Error ? err.message : t('app.errLoadImage'));
+      setErrorMessage(err instanceof Error ? err.message : tRef.current('app.errLoadImage'));
     }
-  }, [replaceSource, t]);
+  }, [replaceSource]);
 
   const handleImageSelected = useCallback((file: File) => {
     handleLoadImage(file, 'user');
@@ -149,29 +152,42 @@ export const App: React.FC = () => {
     setErrorMessage(null);
   }, [replaceSource]);
 
+  const getTestPatternLabels = useCallback((): TestPatternLabels => ({
+    actionSafe: tRef.current('testPattern.actionSafe'),
+    textSafe: tRef.current('testPattern.textSafe'),
+    qaTestPattern: tRef.current('testPattern.qaPattern'),
+    top12h: tRef.current('testPattern.top12h'),
+    bottom6h: tRef.current('testPattern.bottom6h'),
+    left9h: tRef.current('testPattern.left9h'),
+    right3h: tRef.current('testPattern.right3h'),
+  }), []);
+
   const handleLoadTestPattern = useCallback(async () => {
     setErrorMessage(null);
     try {
-      await handleLoadImage(await testPatternFor(selectedDeviceId), 'test-pattern');
+      await handleLoadImage(await testPatternFor(selectedDeviceId, getTestPatternLabels()), 'test-pattern');
     } catch (err) {
-      setErrorMessage(err instanceof Error ? err.message : t('app.errTestPattern'));
+      setErrorMessage(err instanceof Error ? err.message : tRef.current('app.errTestPattern'));
     }
-  }, [selectedDeviceId, handleLoadImage, t]);
+  }, [selectedDeviceId, handleLoadImage, getTestPatternLabels]);
 
   const handleLoadSampleGame = useCallback(async () => {
     setErrorMessage(null);
     try {
       const response = await fetch('./cyberpunk3d-screen2-full.webp');
-      if (!response.ok) throw new Error(t('app.errSampleFetch'));
+      if (!response.ok) throw new Error(tRef.current('app.errSampleFetch'));
       const blob = await response.blob();
       await handleLoadImage(new File([blob], 'cyberpunk3d-screen2-full.webp', { type: 'image/webp' }), 'sample');
     } catch (err) {
-      setErrorMessage(err instanceof Error ? err.message : t('app.errSampleLoad'));
+      setErrorMessage(err instanceof Error ? err.message : tRef.current('app.errSampleLoad'));
     }
-  }, [handleLoadImage, t]);
+  }, [handleLoadImage]);
 
-  // Sample screen on first load
+  // Sample screen on first load only (never overwrite user's image/test pattern on locale change)
+  const didInitSampleRef = useRef(false);
   useEffect(() => {
+    if (didInitSampleRef.current) return;
+    didInitSampleRef.current = true;
     handleLoadSampleGame();
   }, [handleLoadSampleGame]);
 
@@ -187,9 +203,9 @@ export const App: React.FC = () => {
       replaceSource(live, 'live');
       setCropping(true);
     } catch (err) {
-      setErrorMessage(err instanceof Error ? err.message : t('app.errWindowCapture'));
+      setErrorMessage(err instanceof Error ? err.message : tRef.current('app.errWindowCapture'));
     }
-  }, [replaceSource, freezeLive, t]);
+  }, [replaceSource, freezeLive]);
 
   const handleCropApplied = useCallback((crop: CropRect | null) => {
     setCropping(false);
@@ -319,11 +335,23 @@ export const App: React.FC = () => {
       // ignore unavailable storage
     }
     if (textureSource === 'test-pattern') {
-      testPatternFor(selectedDeviceId)
+      testPatternFor(selectedDeviceId, getTestPatternLabels())
         .then((file) => handleLoadImage(file, 'test-pattern'))
         .catch((err) => console.warn('Failed to auto-regenerate test pattern:', err));
     }
-  }, [selectedDeviceId, textureSource, handleLoadImage]);
+  }, [selectedDeviceId, textureSource, handleLoadImage, getTestPatternLabels]);
+
+  // Keep QA test pattern labels in sync when the user switches language
+  const lastLocaleRef = useRef(locale);
+  useEffect(() => {
+    if (lastLocaleRef.current === locale) return;
+    lastLocaleRef.current = locale;
+    if (textureSource === 'test-pattern') {
+      testPatternFor(selectedDeviceId, getTestPatternLabels())
+        .then((file) => handleLoadImage(file, 'test-pattern'))
+        .catch((err) => console.warn('Failed to auto-regenerate test pattern on locale change:', err));
+    }
+  }, [locale, selectedDeviceId, textureSource, handleLoadImage, getTestPatternLabels]);
 
   const handleSelectDevice = useCallback((id: DeviceId | string) => {
     setSelectedDeviceId(normalizeDeviceId(id));
@@ -558,7 +586,7 @@ export const App: React.FC = () => {
                 }}
               >
                 <span>{t('app.glanceTestLabel')}</span>
-                <span style={{ color: '#ffffff', minWidth: '32px' }}>{glanceTimeLeft.toFixed(1)}s</span>
+                <span style={{ color: '#ffffff', minWidth: '32px' }}>{t('app.glanceSeconds', { sec: glanceTimeLeft.toFixed(1) })}</span>
               </div>
             )}
             <div className="viewer-slot">
