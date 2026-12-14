@@ -21,7 +21,7 @@ export const LOCALE_NAMES: Record<Locale, string> = {
 const en = {
   'meta.title': 'WearView — 3D Wear OS Smartwatch Screen Preview, Safe Zones & AOD OPR Checker',
   'meta.description':
-    'Preview any Wear OS app, watch face, or game screenshot on 21 accurate 3D smartwatches (Pixel Watch 1–4, Galaxy Watch 4–8 Classic & Ultra, OnePlus Watch 2/3, Xiaomi Watch 2 Pro, TicWatch Pro 5). Test 1:1 physical size with bank-card calibration, 80%/90% safe-zone rings, 14mm finger touch targets, 2-second glanceability, OLED AOD <10% OPR burn-in heatmaps, and live Unity/emulator capture in your browser.',
+    'Preview Wear OS apps, watch faces and game screenshots on 21 accurate 3D smartwatches. Check real size, safe zones, touch targets and AOD burn-in in your browser.',
 
   'header.studioTitle': 'Wrist & Pocket Studio',
   'header.privacyTitle': 'Screenshots never leave your browser. No backend, no telemetry.',
@@ -291,7 +291,7 @@ export type TranslationDict = Record<TranslationKey, string>;
 const uk: TranslationDict = {
   'meta.title': 'WearView — 3D-превʼю екрана Wear OS, безпечні зони та перевірка AOD OPR',
   'meta.description':
-    'Переглядайте будь-який застосунок, циферблат або скриншот гри Wear OS на 21 точній 3D-моделі смартгодинника (Pixel Watch 1–4, Galaxy Watch 4–8 Classic & Ultra, OnePlus Watch 2/3, Xiaomi Watch 2 Pro, TicWatch Pro 5). Перевіряйте фізичний розмір 1:1 за банківською карткою, безпечні зони 80%/90%, дотики 14 мм, 2-секундний погляд, карту вигоряння OLED AOD <10% OPR і захоплення вікна Unity/емулятора просто в браузері.',
+    'Перегляньте застосунок, циферблат чи скриншот гри Wear OS на 21 точній 3D-моделі годинника. Реальний розмір, безпечні зони, AOD і вигорання — у браузері.',
 
   'header.studioTitle': 'Студія Wrist & Pocket',
   'header.privacyTitle': 'Скриншоти не залишають ваш браузер. Без бекенду та телеметрії.',
@@ -558,7 +558,7 @@ const uk: TranslationDict = {
 const pl: TranslationDict = {
   'meta.title': 'WearView — Podgląd 3D ekranu Wear OS, bezpieczne strefy i test AOD OPR',
   'meta.description':
-    'Sprawdź dowolną aplikację, tarczę lub zrzut gry Wear OS na 21 dokładnych modelach smartwatchy 3D (Pixel Watch 1–4, Galaxy Watch 4–8 Classic i Ultra, OnePlus Watch 2/3, Xiaomi Watch 2 Pro, TicWatch Pro 5). Testuj rozmiar fizyczny 1:1 z kalibracją kartą bankową, bezpieczne strefy 80%/90%, dotyk palca 14 mm, 2-sekundowy test czytelności, mapę wypalenia OLED AOD <10% OPR oraz podgląd na żywo z Unity/emulatora w przeglądarce.',
+    'Podgląd aplikacji, tarcz i zrzutów gier Wear OS na 21 dokładnych modelach 3D zegarków. Sprawdź rozmiar, strefy bezpieczne, cele dotyku i wypalanie AOD.',
 
   'header.studioTitle': 'Studio Wrist & Pocket',
   'header.privacyTitle': 'Zrzuty ekranu nigdy nie opuszczają przeglądarki. Brak backendu i telemetrii.',
@@ -825,7 +825,7 @@ const pl: TranslationDict = {
 const ru: TranslationDict = {
   'meta.title': 'WearView — 3D-превью экрана Wear OS, безопасные зоны и проверка AOD OPR',
   'meta.description':
-    'Просматривайте любое приложение, циферблат или скриншот игры Wear OS на 21 точной 3D-модели смарт-часов (Pixel Watch 1–4, Galaxy Watch 4–8 Classic и Ultra, OnePlus Watch 2/3, Xiaomi Watch 2 Pro, TicWatch Pro 5). Проверяйте физический размер 1:1 по банковской карте, безопасные зоны 80%/90%, нажатия пальцем 14 мм, 2-секундный тест читаемости, карту выгорания OLED AOD <10% OPR и захват окна Unity/эмулятора прямо в браузере.',
+    'Просмотр приложений, циферблатов и скриншотов игр Wear OS на 21 точной 3D-модели часов. Реальный размер, безопасные зоны, AOD и выгорание — в браузере.',
 
   'header.studioTitle': 'Студия Wrist & Pocket',
   'header.privacyTitle': 'Скриншоты не покидают ваш браузер. Без бэкенда и телеметрии.',
@@ -1092,7 +1092,7 @@ const ru: TranslationDict = {
 const ko: TranslationDict = {
   'meta.title': 'WearView — 3D Wear OS 스마트워치 화면 미리보기, 안전 영역 및 AOD OPR 검사기',
   'meta.description':
-    '21종의 정확한 3D 스마트워치(Pixel Watch 1–4, Galaxy Watch 4–8 Classic & Ultra, OnePlus Watch 2/3, Xiaomi Watch 2 Pro, TicWatch Pro 5)에서 Wear OS 앱, 워치 페이스, 게임 스크린샷을 미리 확인하세요. 브라우저에서 은행 카드 보정 1:1 실물 크기, 80%/90% 안전 영역 링, 14mm 손가락 터치 타깃, 2초 한눈에 보기 테스트, OLED AOD <10% OPR 번인 히트맵 및 실시간 Unity/에뮬레이터 캡처를 지원합니다.',
+    'Wear OS 앱, 워치 페이스, 게임 스크린샷을 정확한 3D 스마트워치 21종에서 미리 보세요. 실제 크기, 안전 영역, 터치 영역, AOD 번인을 브라우저에서 확인합니다.',
 
   'header.studioTitle': 'Wrist & Pocket 스튜디오',
   'header.privacyTitle': '스크린샷은 브라우저 밖으로 전송되지 않습니다. 백엔드 및 원격 측정 없음.',
