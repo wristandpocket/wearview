@@ -2,26 +2,40 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
-import ts from 'typescript';
+import { transformWithOxc } from 'vite';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
 const translationsPath = path.join(rootDir, 'src', 'i18n', 'translations.ts');
 
 const source = fs.readFileSync(translationsPath, 'utf8');
-const transpiled = ts.transpileModule(source, {
-  compilerOptions: {
-    module: ts.ModuleKind.CommonJS,
-    target: ts.ScriptTarget.ES2022,
-  },
+const transpiled = await transformWithOxc(source, translationsPath, {
+  lang: 'ts',
+  target: 'es2022',
 });
+
+// Convert ESM exports to CJS for vm execution
+const cjsCode = transpiled.code
+  .replace(/export\s+const\s+/g, 'exports.')
+  .replace(/export\s*\{([^}]+)\}\s*;?/g, (_, list) =>
+    list
+      .split(',')
+      .map((item) => item.trim())
+      .filter(Boolean)
+      .map((item) => {
+        const [orig, alias] = item.split(/\s+as\s+/);
+        const key = (alias || orig).trim();
+        return `exports.${key} = ${orig.trim()};`;
+      })
+      .join('\n'),
+  );
 
 const moduleObj = { exports: {} };
 const context = vm.createContext({
   module: moduleObj,
   exports: moduleObj.exports,
 });
-vm.runInContext(transpiled.outputText, context, { filename: 'translations.ts' });
+vm.runInContext(cjsCode, context, { filename: 'translations.ts' });
 
 const { TRANSLATIONS, SUPPORTED_LOCALES } = moduleObj.exports;
 
