@@ -1157,6 +1157,7 @@ button {
   }
 
   .segmented-bar {
+    flex-wrap: wrap;
     box-shadow: none;
     background-color: var(--wp-bg-surface-elevated);
     border-color: var(--wp-border-subtle);
