@@ -19,9 +19,9 @@ export const LOCALE_NAMES: Record<Locale, string> = {
 };
 
 const en = {
-  'meta.title': 'WearView — 3D Wear OS Smartwatch Screen Preview, Safe Zones & AOD OPR Checker',
+  'meta.title': 'WearView: Wear OS Screen Preview & AOD Checker',
   'meta.description':
-    'Preview Wear OS apps, watch faces and game screenshots on 21 accurate 3D smartwatches. Check real size, safe zones, touch targets and AOD burn-in in your browser.',
+    'Preview Wear OS apps, watch faces and game screenshots on 21 accurate 3D smartwatches. Check real size, safe zones, touch targets and AOD burn-in.',
 
   'header.studioTitle': 'Wrist & Pocket Studio',
   'header.privacyTitle': 'Screenshots never leave your browser. No backend, no telemetry.',
@@ -289,7 +289,7 @@ export type TranslationKey = keyof typeof en;
 export type TranslationDict = Record<TranslationKey, string>;
 
 const uk: TranslationDict = {
-  'meta.title': 'WearView — 3D-превʼю екрана Wear OS, безпечні зони та перевірка AOD OPR',
+  'meta.title': 'WearView: перегляд екрана Wear OS, зони та AOD',
   'meta.description':
     'Перегляньте застосунок, циферблат чи скриншот гри Wear OS на 21 точній 3D-моделі годинника. Реальний розмір, безпечні зони, AOD і вигорання — у браузері.',
 
@@ -556,7 +556,7 @@ const uk: TranslationDict = {
 };
 
 const pl: TranslationDict = {
-  'meta.title': 'WearView — Podgląd 3D ekranu Wear OS, bezpieczne strefy i test AOD OPR',
+  'meta.title': 'WearView: podgląd ekranu Wear OS, strefy i AOD',
   'meta.description':
     'Podgląd aplikacji, tarcz i zrzutów gier Wear OS na 21 dokładnych modelach 3D zegarków. Sprawdź rozmiar, strefy bezpieczne, cele dotyku i wypalanie AOD.',
 
@@ -823,7 +823,7 @@ const pl: TranslationDict = {
 };
 
 const ru: TranslationDict = {
-  'meta.title': 'WearView — 3D-превью экрана Wear OS, безопасные зоны и проверка AOD OPR',
+  'meta.title': 'WearView: просмотр экрана Wear OS, зоны и AOD',
   'meta.description':
     'Просмотр приложений, циферблатов и скриншотов игр Wear OS на 21 точной 3D-модели часов. Реальный размер, безопасные зоны, AOD и выгорание — в браузере.',
 
@@ -1090,7 +1090,7 @@ const ru: TranslationDict = {
 };
 
 const ko: TranslationDict = {
-  'meta.title': 'WearView — 3D Wear OS 스마트워치 화면 미리보기, 안전 영역 및 AOD OPR 검사기',
+  'meta.title': 'WearView: Wear OS 화면 미리보기, 안전 영역, AOD',
   'meta.description':
     'Wear OS 앱, 워치 페이스, 게임 스크린샷을 정확한 3D 스마트워치 21종에서 미리 보세요. 실제 크기, 안전 영역, 터치 영역, AOD 번인을 브라우저에서 확인합니다.',
 
