@@ -24,7 +24,7 @@ const en = {
     'Preview Wear OS apps, watch faces and game screenshots on 21 accurate 3D smartwatches. Check real size, safe zones, touch targets and AOD burn-in.',
 
   'header.studioTitle': 'Wrist & Pocket Studio',
-  'header.privacyTitle': 'Screenshots never leave your browser. No backend, no telemetry.',
+  'header.privacyTitle': 'Screenshots never leave your browser. Cookieless visit counting only.',
   'header.privacyBadge': 'Local-only',
   'header.deviceSr': 'Device',
   'header.deviceAria': 'Select smartwatch device',
@@ -294,7 +294,7 @@ const uk: TranslationDict = {
     'Перегляньте застосунок, циферблат чи скриншот гри Wear OS на 21 точній 3D-моделі годинника. Реальний розмір, безпечні зони, AOD і вигорання — у браузері.',
 
   'header.studioTitle': 'Студія Wrist & Pocket',
-  'header.privacyTitle': 'Скриншоти не залишають ваш браузер. Без бекенду та телеметрії.',
+  'header.privacyTitle': 'Скриншоти не залишають ваш браузер. Лише підрахунок відвідувань без cookies.',
   'header.privacyBadge': 'Лише локально',
   'header.deviceSr': 'Пристрій',
   'header.deviceAria': 'Вибрати смартгодинник',
@@ -561,7 +561,7 @@ const pl: TranslationDict = {
     'Podgląd aplikacji, tarcz i zrzutów gier Wear OS na 21 dokładnych modelach 3D zegarków. Sprawdź rozmiar, strefy bezpieczne, cele dotyku i wypalanie AOD.',
 
   'header.studioTitle': 'Studio Wrist & Pocket',
-  'header.privacyTitle': 'Zrzuty ekranu nigdy nie opuszczają przeglądarki. Brak backendu i telemetrii.',
+  'header.privacyTitle': 'Zrzuty ekranu nigdy nie opuszczają przeglądarki. Tylko zliczanie wizyt bez cookies.',
   'header.privacyBadge': 'Tylko lokalnie',
   'header.deviceSr': 'Urządzenie',
   'header.deviceAria': 'Wybierz smartwatch',
@@ -828,7 +828,7 @@ const ru: TranslationDict = {
     'Просмотр приложений, циферблатов и скриншотов игр Wear OS на 21 точной 3D-модели часов. Реальный размер, безопасные зоны, AOD и выгорание — в браузере.',
 
   'header.studioTitle': 'Студия Wrist & Pocket',
-  'header.privacyTitle': 'Скриншоты не покидают ваш браузер. Без бэкенда и телеметрии.',
+  'header.privacyTitle': 'Скриншоты не покидают ваш браузер. Только подсчёт посещений без cookies.',
   'header.privacyBadge': 'Только локально',
   'header.deviceSr': 'Устройство',
   'header.deviceAria': 'Выбрать смарт-часы',
@@ -1095,7 +1095,7 @@ const ko: TranslationDict = {
     'Wear OS 앱, 워치 페이스, 게임 스크린샷을 정확한 3D 스마트워치 21종에서 미리 보세요. 실제 크기, 안전 영역, 터치 영역, AOD 번인을 브라우저에서 확인합니다.',
 
   'header.studioTitle': 'Wrist & Pocket 스튜디오',
-  'header.privacyTitle': '스크린샷은 브라우저 밖으로 전송되지 않습니다. 백엔드 및 원격 측정 없음.',
+  'header.privacyTitle': '스크린샷은 브라우저 밖으로 전송되지 않습니다. 쿠키 없는 방문 집계만 사용합니다.',
   'header.privacyBadge': '로컬 전용',
   'header.deviceSr': '기기',
   'header.deviceAria': '스마트워치 기기 선택',
