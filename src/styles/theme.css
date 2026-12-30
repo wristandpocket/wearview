@@ -1064,6 +1064,14 @@ button {
   html { font-size: 17px; }
 }
 
+@media (min-width: 1101px) {
+  .brand-section { flex-shrink: 0; }
+}
+
+@media (min-width: 601px) and (max-width: 1400px) {
+  .spec-pill-detail { display: none; }
+}
+
 /* ------------------------------------------------------------------ medium: narrower sidebar, compact header */
 
 @media (max-width: 1100px) {
